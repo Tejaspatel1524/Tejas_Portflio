@@ -94,7 +94,32 @@ export function SocialLink({
   className,
 }: SocialLinkProps) {
   const Icon = iconMap[link.icon]
+  const hasHref = link.href.trim().length > 0
   const isExternal = link.href.startsWith('http://') || link.href.startsWith('https://')
+
+  const sharedClasses = cn(
+    'inline-flex items-center justify-center rounded-(--radius-control) font-medium transition-colors duration-(--duration-fast) ease-(--ease-out-quint) focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-700',
+    sizeClasses[size],
+    showLabel ? 'px-3.5' : 'px-0',
+    variantClasses[variant],
+    !hasHref && 'cursor-not-allowed opacity-50 pointer-events-none',
+    className,
+  )
+
+  if (!hasHref) {
+    return (
+      <span
+        role="link"
+        aria-disabled="true"
+        aria-label={showLabel ? undefined : `${link.label} (link pending)`}
+        title={`${link.label} URL not yet configured`}
+        className={sharedClasses}
+      >
+        <Icon className={iconSizeClasses[size]} aria-hidden="true" />
+        {showLabel && <span>{link.label}</span>}
+      </span>
+    )
+  }
 
   return (
     <a
@@ -102,13 +127,7 @@ export function SocialLink({
       aria-label={showLabel ? undefined : link.label}
       target={isExternal ? '_blank' : undefined}
       rel={isExternal ? 'noopener noreferrer' : undefined}
-      className={cn(
-        'inline-flex items-center justify-center rounded-(--radius-control) font-medium transition-colors duration-(--duration-fast) ease-(--ease-out-quint) focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-700',
-        sizeClasses[size],
-        showLabel ? 'px-3.5' : 'px-0',
-        variantClasses[variant],
-        className,
-      )}
+      className={sharedClasses}
     >
       <Icon className={iconSizeClasses[size]} aria-hidden="true" />
       {showLabel && <span>{link.label}</span>}

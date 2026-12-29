@@ -4,6 +4,7 @@ export type HeadingLevel = 'h1' | 'h2' | 'h3'
 export type HeadingAlign = 'left' | 'center'
 
 export interface SectionHeadingProps {
+  id?: string
   eyebrow?: string
   title: string
   description?: string
@@ -19,6 +20,7 @@ const titleSizeClasses: Record<HeadingLevel, string> = {
 }
 
 export function SectionHeading({
+  id,
   eyebrow,
   title,
   description,
@@ -43,6 +45,7 @@ export function SectionHeading({
         </span>
       )}
       <HeadingTag
+        id={id}
         className={cn('font-display text-ink-primary', titleSizeClasses[HeadingTag])}
       >
         {title}

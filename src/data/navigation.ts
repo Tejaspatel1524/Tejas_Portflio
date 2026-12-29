@@ -9,7 +9,8 @@ export const NAV_ITEMS: NavItem[] = [
   { label: 'Home', path: '/', order: 0 },
   { label: 'About', path: '/about', order: 1 },
   { label: 'Projects', path: '/projects', order: 2 },
-  { label: 'Contact', path: '/contact', order: 3 },
+  { label: 'Experience', path: '/experience', order: 3 },
+  { label: 'Contact', path: '/contact', order: 4 },
 ]
 
 export function getRouteOrder(pathname: string): number {

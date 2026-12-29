@@ -1,16 +1,19 @@
 import { MotionConfig } from 'framer-motion'
 import { BrowserRouter } from 'react-router-dom'
 import { AppRoutes } from '@/app/routes'
-import { Container } from '@/components/ui'
+import { Footer } from '@/components/layout/Footer'
+import { Navbar } from '@/components/layout/Navbar'
 
 export function App() {
   return (
     <MotionConfig reducedMotion="user">
       <BrowserRouter>
-        <div className="min-h-svh bg-surface text-ink-primary">
-          <Container as="main" className="py-12">
+        <div className="flex min-h-svh flex-col bg-surface text-ink-primary">
+          <Navbar />
+          <main className="flex-1">
             <AppRoutes />
-          </Container>
+          </main>
+          <Footer />
         </div>
       </BrowserRouter>
     </MotionConfig>

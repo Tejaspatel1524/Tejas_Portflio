@@ -12,27 +12,69 @@ export interface SocialLink {
   icon: 'github' | 'linkedin' | 'mail' | 'globe'
 }
 
+export type ProjectStatus = 'Developing' | 'Deployed' | 'Prototype'
+
 export interface Project {
   slug: string
+  index: string
   title: string
-  summary: string
+  subtitle?: string
+  status: ProjectStatus
+  summary?: string
   description?: string
-  technologies: string[]
+  technologies?: string[]
   liveUrl?: string
   repoUrl?: string
   image?: string
+  imageAlt?: string
+  imageCaption?: string
+  imageNote?: string
+  focusLabel?: string
+  focusAreas?: string[]
   featured?: boolean
   year?: string
 }
 
+export interface SkillCategory {
+  id: string
+  index: string
+  title: string
+  description?: string
+  items: string[]
+}
+
+export interface HighlightDetail {
+  label: string
+  text: string
+}
+
+export interface HighlightItem {
+  id: string
+  index: string
+  eyebrow: string
+  title: string
+  description: string
+  details?: HighlightDetail[]
+  icon: 'graduation' | 'trophy' | 'camera'
+}
+
+export interface EducationInfo {
+  degree: string
+  institute: string
+  expectedGraduation: string
+}
+
 export interface Profile {
   name: string
+  initials: string
   role: string
   headline: string
-  bio: string
+  intro: string
+  education: EducationInfo
   location?: string
   email?: string
   photoUrl?: string
+  photoAlt: string
   resumeUrl?: string
   socials: SocialLink[]
 }

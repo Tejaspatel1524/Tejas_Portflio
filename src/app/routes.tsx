@@ -6,6 +6,7 @@ import { getRouteOrder } from '@/data/navigation'
 import type { TransitionDirection } from '@/types/portfolio'
 import { AboutPage } from '@/pages/AboutPage'
 import { ContactPage } from '@/pages/ContactPage'
+import { ExperiencePage } from '@/pages/ExperiencePage'
 import { HomePage } from '@/pages/HomePage'
 import { NotFoundPage } from '@/pages/NotFoundPage'
 import { ProjectDetailPage } from '@/pages/ProjectDetailPage'
@@ -62,6 +63,14 @@ export function AppRoutes() {
             element={
               <PageTransition direction={direction}>
                 <ProjectDetailPage />
+              </PageTransition>
+            }
+          />
+          <Route
+            path="/experience"
+            element={
+              <PageTransition direction={direction}>
+                <ExperiencePage />
               </PageTransition>
             }
           />
