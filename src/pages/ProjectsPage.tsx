@@ -5,6 +5,7 @@ import { Badge, Container, SectionHeading } from '@/components/ui'
 import { projects } from '@/data/projects'
 import { cn } from '@/lib/cn'
 import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion'
+import { usePageMeta } from '@/lib/usePageMeta'
 import type { ProjectStatus } from '@/types/portfolio'
 
 type StatusFilter = 'All' | ProjectStatus
@@ -12,6 +13,12 @@ type StatusFilter = 'All' | ProjectStatus
 const FILTER_OPTIONS: StatusFilter[] = ['All', 'Deployed', 'Developing', 'Prototype']
 
 export function ProjectsPage() {
+  usePageMeta({
+    title: 'Projects — Tejas Patel',
+    description:
+      'Technical case studies by Tejas Patel covering GHOST, Farm-Copilot, and SentinelAI / CrimeGPT across active development, deployment, and prototyping.',
+  })
+
   const [activeFilter, setActiveFilter] = useState<StatusFilter>('All')
 
   const filteredProjects =

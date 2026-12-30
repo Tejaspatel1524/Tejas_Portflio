@@ -4,6 +4,7 @@ import { ContactForm } from '@/components/portfolio/ContactForm'
 import { Badge, Card, Container, SectionHeading, SocialLink } from '@/components/ui'
 import { profile } from '@/data/profile'
 import { MOTION_DURATION, MOTION_EASE, subtleRevealVariants } from '@/lib/motion'
+import { usePageMeta } from '@/lib/usePageMeta'
 
 const AVAILABILITY_INTERESTS = [
   {
@@ -27,6 +28,12 @@ const AVAILABILITY_INTERESTS = [
 ] as const
 
 export function ContactPage() {
+  usePageMeta({
+    title: 'Contact — Tejas Patel',
+    description:
+      'Connect with Tejas Jigarkumar Patel regarding AI engineering opportunities, software development internships, and technical collaborations.',
+  })
+
   const emailConfigured = Boolean(profile.email)
 
   return (

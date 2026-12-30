@@ -4,8 +4,15 @@ import { ExperienceCard } from '@/components/portfolio/ExperienceCard'
 import { Badge, Card, Container, SectionHeading } from '@/components/ui'
 import { experiences, hackathons } from '@/data/experience'
 import { MOTION_DURATION, MOTION_EASE, subtleRevealVariants } from '@/lib/motion'
+import { usePageMeta } from '@/lib/usePageMeta'
 
 export function ExperiencePage() {
+  usePageMeta({
+    title: 'Experience — Tejas Patel',
+    description:
+      'Ongoing internship experience with YugaYatra Retail, part-time photography, and hackathon concepts at VIT Chennai and JIET Jodhpur.',
+  })
+
   return (
     <div className="flex flex-col">
       {/* 1. Experience Hero */}

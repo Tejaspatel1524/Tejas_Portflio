@@ -130,6 +130,7 @@ export const projects: Project[] = [
     summary:
       'An AI-assisted cybercrime investigation prototype with a React/TypeScript frontend and Python/FastAPI backend structure. Planned workflows include evidence ingestion, OCR-supported processing, case management and entity relationships.',
     technologies: ['React', 'TypeScript', 'Python', 'FastAPI', 'OCR'],
+    liveUrl: 'https://crime-gpt-seven.vercel.app/',
     focusLabel: 'Planned Workflows',
     focusAreas: [
       'Evidence ingestion.',
@@ -177,7 +178,7 @@ export const projects: Project[] = [
       challengesAndLimitations: [
         'Prototype stage — evidence ingestion, full OCR pipelines, case management, and entity relationship graphs are proposed, not implemented.',
         'The accompanying project image is a concept visual illustrating intended workflows, not a live application screenshot.',
-        'No public repository or deployment URL is available.',
+        'No public repository URL is available.',
       ],
     },
     image: '/images/sentinelai-concept.webp',

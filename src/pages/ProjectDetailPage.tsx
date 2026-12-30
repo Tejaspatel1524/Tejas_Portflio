@@ -4,6 +4,7 @@ import {
   ArrowLeft,
   ArrowRight,
   Compass,
+  ExternalLink,
   Info,
   Layers,
   Wrench,
@@ -13,11 +14,27 @@ import { Badge, Card, Container, SectionHeading, getButtonClasses } from '@/comp
 import { projects } from '@/data/projects'
 import { MOTION_DURATION, MOTION_EASE, subtleRevealVariants } from '@/lib/motion'
 import { projectStatusMeta, scopeStageMeta } from '@/lib/projectStatus'
+import { usePageMeta } from '@/lib/usePageMeta'
 
 export function ProjectDetailPage() {
   const { slug } = useParams<{ slug: string }>()
   const projectIndex = projects.findIndex((item) => item.slug === slug)
   const project = projectIndex >= 0 ? projects[projectIndex] : undefined
+
+  usePageMeta(
+    project
+      ? {
+          title: `${project.title} — Tejas Patel`,
+          description:
+            project.summary ??
+            `${project.title}${project.subtitle ? ` — ${project.subtitle}` : ''} case study by Tejas Patel.`,
+        }
+      : {
+          title: 'Project Not Found — Tejas Patel',
+          description: 'The requested project case study could not be found.',
+          robots: 'noindex',
+        },
+  )
 
   if (!project) {
     return (
@@ -50,6 +67,8 @@ export function ProjectDetailPage() {
 
   const status = projectStatusMeta[project.status]
   const caseStudy = project.caseStudy
+  const liveUrl = project.liveUrl?.trim()
+  const hasLiveUrl = Boolean(liveUrl && /^https?:\/\//i.test(liveUrl))
   const previousProject = projectIndex > 0 ? projects[projectIndex - 1] : undefined
   const nextProject =
     projectIndex < projects.length - 1 ? projects[projectIndex + 1] : undefined
@@ -119,6 +138,20 @@ export function ProjectDetailPage() {
                 <p className="max-w-3xl text-base leading-relaxed text-ink-muted sm:text-lg">
                   {project.summary}
                 </p>
+              )}
+
+              {hasLiveUrl && liveUrl && (
+                <div className="flex flex-wrap items-center gap-3 pt-1">
+                  <a
+                    href={liveUrl}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={getButtonClasses('primary', 'md')}
+                  >
+                    <span>Live Demo</span>
+                    <ExternalLink className="h-4 w-4" aria-hidden="true" />
+                  </a>
+                </div>
               )}
             </div>
 

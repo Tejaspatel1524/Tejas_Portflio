@@ -12,8 +12,15 @@ import {
 import { aboutContent } from '@/data/about'
 import { profile } from '@/data/profile'
 import { MOTION_DURATION, MOTION_EASE, subtleRevealVariants } from '@/lib/motion'
+import { usePageMeta } from '@/lib/usePageMeta'
 
 export function AboutPage() {
+  usePageMeta({
+    title: 'About — Tejas Patel',
+    description:
+      'Learn about Tejas Jigarkumar Patel — third-year B.Tech Computer Engineering student at MBIT, CVM University, his engineering journey, interests, and photography.',
+  })
+
   return (
     <div className="flex flex-col">
       {/* A. About Hero */}
