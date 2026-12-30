@@ -1,32 +1,16 @@
 import { useId, useState } from 'react'
 import { AnimatePresence, motion } from 'framer-motion'
-import { CheckCircle2, ChevronDown, Info } from 'lucide-react'
-import { Badge, Button, Card } from '@/components/ui'
+import { ArrowUpRight, CheckCircle2, ChevronDown, Info } from 'lucide-react'
+import { Link } from 'react-router-dom'
+import { Badge, Button, Card, getButtonClasses } from '@/components/ui'
 import { cn } from '@/lib/cn'
 import { MOTION_DURATION, MOTION_EASE } from '@/lib/motion'
-import type { Project, ProjectStatus } from '@/types/portfolio'
+import { projectStatusMeta } from '@/lib/projectStatus'
+import type { Project } from '@/types/portfolio'
 
 interface ProjectCaseStudyCardProps {
   project: Project
   reversed?: boolean
-}
-
-const statusMeta: Record<
-  ProjectStatus,
-  { variant: 'brand' | 'dark' | 'outline'; dotClass: string }
-> = {
-  Developing: {
-    variant: 'brand',
-    dotClass: 'bg-brand-600',
-  },
-  Deployed: {
-    variant: 'dark',
-    dotClass: 'bg-emerald-400',
-  },
-  Prototype: {
-    variant: 'outline',
-    dotClass: 'bg-ink-subtle',
-  },
 }
 
 export function ProjectCaseStudyCard({
@@ -35,7 +19,7 @@ export function ProjectCaseStudyCard({
 }: ProjectCaseStudyCardProps) {
   const [expanded, setExpanded] = useState(false)
   const detailsId = useId()
-  const status = statusMeta[project.status]
+  const status = projectStatusMeta[project.status]
   const hasDetails = Boolean(project.focusAreas && project.focusAreas.length > 0)
 
   return (
@@ -142,29 +126,41 @@ export function ProjectCaseStudyCard({
             </div>
           )}
 
-          {/* Expandable Case Study Focus / Planned Workflows */}
-          {hasDetails && (
-            <div className="mt-auto border-t border-border pt-4">
-              <Button
-                variant="outline"
-                size="sm"
-                onClick={() => setExpanded((prev) => !prev)}
-                aria-expanded={expanded}
-                aria-controls={detailsId}
-                rightIcon={
-                  <ChevronDown
-                    className={cn(
-                      'h-4 w-4 transition-transform duration-(--duration-fast)',
-                      expanded && 'rotate-180',
-                    )}
-                  />
-                }
+          {/* Case Study Link + Expandable Focus / Planned Workflows */}
+          <div className="mt-auto border-t border-border pt-4">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <Link
+                to={`/projects/${project.slug}`}
+                className={getButtonClasses('primary', 'sm')}
               >
-                {expanded
-                  ? `Hide ${project.focusLabel ?? 'Details'}`
-                  : `View ${project.focusLabel ?? 'Details'}`}
-              </Button>
+                <span>View Case Study</span>
+                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
+              </Link>
 
+              {hasDetails && (
+                <Button
+                  variant="outline"
+                  size="sm"
+                  onClick={() => setExpanded((prev) => !prev)}
+                  aria-expanded={expanded}
+                  aria-controls={detailsId}
+                  rightIcon={
+                    <ChevronDown
+                      className={cn(
+                        'h-4 w-4 transition-transform duration-(--duration-fast)',
+                        expanded && 'rotate-180',
+                      )}
+                    />
+                  }
+                >
+                  {expanded
+                    ? `Hide ${project.focusLabel ?? 'Details'}`
+                    : `View ${project.focusLabel ?? 'Details'}`}
+                </Button>
+              )}
+            </div>
+
+            {hasDetails && (
               <AnimatePresence initial={false}>
                 {expanded && (
                   <motion.div
@@ -197,8 +193,8 @@ export function ProjectCaseStudyCard({
                   </motion.div>
                 )}
               </AnimatePresence>
-            </div>
-          )}
+            )}
+          </div>
         </div>
       </div>
     </Card>

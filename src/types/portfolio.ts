@@ -14,6 +14,22 @@ export interface SocialLink {
 
 export type ProjectStatus = 'Developing' | 'Deployed' | 'Prototype'
 
+export type ScopeStage = 'Implemented' | 'Experimental' | 'Proposed'
+
+export interface ProjectScopeItem {
+  label: string
+  detail: string
+  stage: ScopeStage
+}
+
+export interface ProjectCaseStudy {
+  overview: string
+  problemAndPurpose: string
+  architecture: ProjectScopeItem[]
+  engineeringDecisions: string[]
+  challengesAndLimitations: string[]
+}
+
 export interface Project {
   slug: string
   index: string
@@ -31,6 +47,7 @@ export interface Project {
   imageNote?: string
   focusLabel?: string
   focusAreas?: string[]
+  caseStudy?: ProjectCaseStudy
   featured?: boolean
   year?: string
 }

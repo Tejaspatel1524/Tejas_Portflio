@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 import { AnimatePresence } from 'framer-motion'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { PageTransition } from '@/components/layout/PageTransition'
@@ -29,6 +29,10 @@ export function AppRoutes() {
   }
 
   const direction = navState.direction
+
+  useEffect(() => {
+    window.scrollTo({ top: 0, behavior: 'auto' })
+  }, [location.pathname])
 
   return (
     <div className="relative w-full overflow-x-clip">
