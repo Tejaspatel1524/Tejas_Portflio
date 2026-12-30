@@ -36,19 +36,19 @@ export function Navbar() {
 
   return (
     <header className="sticky top-0 z-40 border-b border-border/80 bg-surface/90 backdrop-blur-md">
-      <Container className="flex h-16 items-center justify-between gap-4 sm:h-[72px]">
+      <Container className="flex h-16 items-center justify-between gap-3 sm:h-[72px] sm:gap-4">
         {/* Brand */}
         <Link
           to="/"
-          className="group inline-flex shrink-0 items-center gap-2.5 rounded-(--radius-control) focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-700"
+          className="group inline-flex min-w-0 items-center gap-2 rounded-(--radius-control) focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-brand-700 sm:gap-2.5"
         >
           <span
-            className="inline-flex h-9 w-9 items-center justify-center rounded-(--radius-control) bg-surface-dark font-display text-sm font-bold tracking-tight text-ink-inverse transition-colors duration-(--duration-fast) group-hover:bg-brand-700"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-(--radius-control) bg-surface-dark font-display text-xs font-bold tracking-tight text-ink-inverse transition-colors duration-(--duration-fast) group-hover:bg-brand-700 sm:h-9 sm:w-9 sm:text-sm"
             aria-hidden="true"
           >
             {profile.initials}
           </span>
-          <span className="font-display text-base font-bold tracking-tight text-ink-primary sm:text-[17px]">
+          <span className="truncate font-display text-sm font-bold tracking-tight text-ink-primary sm:text-[17px]">
             {profile.name}
           </span>
         </Link>
@@ -61,7 +61,7 @@ export function Navbar() {
         </nav>
 
         {/* Desktop Resume Action + Mobile Toggle */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex shrink-0 items-center gap-2.5">
           {hasResume ? (
             <a
               href={profile.resumeUrl}

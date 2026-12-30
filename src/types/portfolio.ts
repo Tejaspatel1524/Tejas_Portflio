@@ -64,6 +64,27 @@ export interface EducationInfo {
   expectedGraduation: string
 }
 
+export type ExperienceStatus = 'Ongoing'
+
+export interface ExperienceEntry {
+  id: string
+  index: string
+  organization: string
+  category: 'Internship' | 'Part-Time'
+  status: ExperienceStatus
+  description: string
+  icon: 'briefcase' | 'camera'
+}
+
+export interface HackathonEntry {
+  id: string
+  index: string
+  event: string
+  location: string
+  projectTitle: string
+  description: string
+}
+
 export interface Profile {
   name: string
   initials: string
