@@ -55,7 +55,7 @@ export function FeaturedProjectsSection() {
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true, amount: 0.2 }}
-          className="mt-8 grid grid-cols-1 gap-5 md:grid-cols-3 md:gap-6"
+          className="mt-8 grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3 lg:gap-6"
         >
           {featuredProjects.map((project) => {
             const status = statusStyles[project.status]

@@ -33,9 +33,15 @@ export function ExperiencePage() {
             className="flex flex-col gap-6"
           >
             <div className="flex min-w-0 flex-col items-start gap-4">
-              <Badge variant="brand" size="md" mono className="max-w-full whitespace-normal">
+              <Badge
+                variant="brand"
+                size="md"
+                mono
+                wrap
+                className="max-w-full text-left leading-snug whitespace-normal break-words sm:whitespace-nowrap"
+              >
                 <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-600" aria-hidden="true" />
-                Background & Applied Work
+                <span className="min-w-0 break-words">Background & Applied Work</span>
               </Badge>
               <h1
                 id="experience-hero-heading"

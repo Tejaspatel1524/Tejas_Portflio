@@ -257,8 +257,8 @@ export function ContactForm() {
             </div>
           )}
 
-          <div className="flex items-center justify-between gap-4 border-t border-border pt-5">
-            <span className="font-mono text-[11px] tracking-[0.1em] text-ink-subtle uppercase">
+          <div className="flex flex-col-reverse items-stretch gap-3 border-t border-border pt-5 sm:flex-row sm:items-center sm:justify-between sm:gap-4">
+            <span className="text-center font-mono text-[11px] tracking-[0.1em] text-ink-subtle uppercase sm:text-left">
               Submission not connected
             </span>
             <Button
@@ -266,6 +266,7 @@ export function ContactForm() {
               variant="primary"
               size="lg"
               rightIcon={<Send className="h-4 w-4" />}
+              className="w-full sm:w-auto"
             >
               Send Message
             </Button>

@@ -24,15 +24,21 @@ export function HeroSection() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: MOTION_DURATION.base, ease: MOTION_EASE }}
-            className="flex flex-col items-start gap-5 lg:col-span-7"
+            className="flex min-w-0 flex-col items-start gap-5 lg:col-span-7"
           >
-            <Badge variant="brand" size="md" mono className="text-left whitespace-normal">
+            <Badge
+              variant="brand"
+              size="md"
+              mono
+              wrap
+              className="max-w-full text-left leading-snug whitespace-normal break-words sm:whitespace-nowrap"
+            >
               <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-brand-600" aria-hidden="true" />
-              {profile.role}
+              <span className="min-w-0 break-words">{profile.role}</span>
             </Badge>
 
-            <div className="flex flex-col gap-3">
-              <h1 className="font-display text-[clamp(2.5rem,5vw,4.25rem)] leading-[1.04] font-extrabold tracking-[-0.03em] text-ink-primary">
+            <div className="flex w-full min-w-0 flex-col gap-3">
+              <h1 className="font-display text-display-xl leading-[1.04] font-extrabold tracking-[-0.03em] break-words text-ink-primary">
                 {profile.name}
                 <span className="text-brand-600">.</span>
               </h1>
@@ -79,7 +85,7 @@ export function HeroSection() {
               delay: 0.08,
               ease: MOTION_EASE,
             }}
-            className="mx-auto w-full max-w-[360px] lg:col-span-5 lg:ml-auto lg:max-w-[390px]"
+            className="mx-auto w-full min-w-0 max-w-[360px] lg:col-span-5 lg:ml-auto lg:max-w-[390px]"
           >
             <div className="relative p-2 sm:p-0">
               {/* Architectural offset orange accent frame */}

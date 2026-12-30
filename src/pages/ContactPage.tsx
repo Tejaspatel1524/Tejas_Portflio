@@ -48,7 +48,7 @@ export function ContactPage() {
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(var(--color-border-strong)_1px,transparent_1px)] [background-size:28px_28px] opacity-30 [mask-image:radial-gradient(ellipse_75%_65%_at_75%_35%,#000_20%,transparent_100%)]"
         />
 
-        <Container className="relative py-16 lg:py-20">
+        <Container className="relative py-12 sm:py-16 lg:py-20">
           <motion.div
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
@@ -62,7 +62,7 @@ export function ContactPage() {
 
             <h1
               id="contact-hero-heading"
-              className="max-w-3xl font-display text-(--text-display-xl) leading-[1.06] font-extrabold tracking-[-0.03em] text-ink-primary"
+              className="max-w-3xl font-display text-display-xl leading-[1.06] font-extrabold tracking-[-0.03em] break-words text-ink-primary"
             >
               Let&apos;s build something meaningful<span className="text-brand-600">.</span>
             </h1>
@@ -78,7 +78,7 @@ export function ContactPage() {
       {/* B & C. Contact Methods + Form */}
       <section
         aria-labelledby="contact-details-heading"
-        className="border-b border-border/70 bg-surface-subtle py-16 lg:py-20"
+        className="border-b border-border/70 bg-surface-subtle py-12 sm:py-16 lg:py-20"
       >
         <Container>
           <div className="grid grid-cols-1 gap-8 lg:grid-cols-12 lg:gap-10">
@@ -88,7 +88,7 @@ export function ContactPage() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.15 }}
-              className="flex flex-col gap-6 lg:col-span-5"
+              className="flex min-w-0 flex-col gap-6 lg:col-span-5"
             >
               <SectionHeading
                 id="contact-details-heading"
@@ -108,14 +108,14 @@ export function ContactPage() {
                   <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-(--radius-control) border border-brand-200 bg-brand-50 text-brand-700">
                     <Mail className="h-5 w-5" aria-hidden="true" />
                   </span>
-                  <div className="flex flex-col gap-1">
+                  <div className="flex min-w-0 flex-1 flex-col gap-1">
                     <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-ink-subtle uppercase">
                       Email
                     </span>
                     {emailConfigured ? (
                       <a
                         href={`mailto:${profile.email}`}
-                        className="font-display text-base font-semibold text-ink-primary transition-colors hover:text-brand-700"
+                        className="font-display text-base font-semibold break-all text-ink-primary transition-colors hover:text-brand-700"
                       >
                         {profile.email}
                       </a>
@@ -134,11 +134,11 @@ export function ContactPage() {
                     as="article"
                     variant="interactive"
                     padding="md"
-                    className="flex items-center justify-between gap-4 border-border"
+                    className="flex w-full min-w-0 items-center justify-between gap-3 border-border sm:gap-4"
                   >
-                    <div className="flex items-center gap-4">
-                      <SocialLink link={social} size="lg" variant="subtle" />
-                      <div className="flex flex-col gap-0.5">
+                    <div className="flex min-w-0 flex-1 items-center gap-3 sm:gap-4">
+                      <SocialLink link={social} size="lg" variant="subtle" className="shrink-0" />
+                      <div className="flex min-w-0 flex-1 flex-col gap-0.5">
                         <span className="font-mono text-[11px] font-semibold tracking-[0.14em] text-ink-subtle uppercase">
                           {social.label}
                         </span>
@@ -146,7 +146,7 @@ export function ContactPage() {
                           href={social.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="font-display text-base font-semibold text-ink-primary transition-colors hover:text-brand-700"
+                          className="font-display text-sm font-semibold break-words [overflow-wrap:anywhere] text-ink-primary transition-colors hover:text-brand-700 sm:text-base"
                         >
                           {social.href.replace(/^https?:\/\/(www\.)?/, '').replace(/\/$/, '')}
                         </a>
@@ -173,7 +173,7 @@ export function ContactPage() {
               initial="hidden"
               whileInView="visible"
               viewport={{ once: true, amount: 0.15 }}
-              className="lg:col-span-7"
+              className="min-w-0 lg:col-span-7"
             >
               <ContactForm />
             </motion.div>
@@ -182,14 +182,14 @@ export function ContactPage() {
       </section>
 
       {/* D. Availability & Interests */}
-      <section aria-labelledby="availability-heading" className="bg-surface py-16 lg:py-20">
+      <section aria-labelledby="availability-heading" className="bg-surface py-12 sm:py-16 lg:py-20">
         <Container>
           <motion.div
             variants={subtleRevealVariants}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, amount: 0.2 }}
-            className="relative overflow-hidden rounded-(--radius-panel) border border-border-dark bg-surface-dark p-10 text-ink-inverse shadow-elevated lg:p-12"
+            className="relative overflow-hidden rounded-(--radius-panel) border border-border-dark bg-surface-dark p-6 text-ink-inverse shadow-elevated sm:p-10 lg:p-12"
           >
             <div
               aria-hidden="true"
@@ -204,7 +204,7 @@ export function ContactPage() {
                 </span>
                 <h2
                   id="availability-heading"
-                  className="font-display text-(--text-heading-md) leading-[1.2] font-bold tracking-tight text-ink-inverse"
+                  className="font-display text-heading-md leading-[1.2] font-bold tracking-tight text-ink-inverse"
                 >
                   Areas I am currently interested in exploring
                 </h2>
@@ -214,7 +214,7 @@ export function ContactPage() {
                 {AVAILABILITY_INTERESTS.map((item) => (
                   <div
                     key={item.index}
-                    className="flex flex-col gap-2.5 rounded-(--radius-card) border border-border-dark bg-surface-dark-elevated p-6"
+                    className="flex flex-col gap-2.5 rounded-(--radius-card) border border-border-dark bg-surface-dark-elevated p-5 sm:p-6"
                   >
                     <span className="font-mono text-xs font-semibold tracking-[0.14em] text-brand-400">
                       {item.index}

@@ -14,8 +14,8 @@ export interface SectionHeadingProps {
 }
 
 const titleSizeClasses: Record<HeadingLevel, string> = {
-  h1: 'text-(--text-display-lg) font-bold leading-[1.1] tracking-tight',
-  h2: 'text-(--text-heading-md) font-bold leading-[1.2] tracking-tight',
+  h1: 'text-display-lg font-bold leading-[1.1] tracking-tight',
+  h2: 'text-heading-md font-bold leading-[1.2] tracking-tight',
   h3: 'text-xl sm:text-2xl font-semibold leading-[1.25] tracking-tight',
 }
 
@@ -39,7 +39,7 @@ export function SectionHeading({
       )}
     >
       {eyebrow && (
-        <span className="inline-flex items-center gap-2 font-mono text-(--text-label-mono) font-semibold tracking-[0.14em] text-brand-700 uppercase">
+        <span className="inline-flex items-center gap-2 font-mono text-label-mono font-semibold tracking-[0.14em] text-brand-700 uppercase">
           <span className="h-1.5 w-1.5 rounded-full bg-brand-600" aria-hidden="true" />
           {eyebrow}
         </span>

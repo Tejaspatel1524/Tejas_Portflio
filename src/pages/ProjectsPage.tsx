@@ -50,7 +50,7 @@ export function ProjectsPage() {
             initial={{ opacity: 0, y: 14 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: MOTION_DURATION.base, ease: MOTION_EASE }}
-            className="flex flex-col gap-6"
+            className="flex min-w-0 flex-col gap-6"
           >
             <div className="flex flex-col items-start gap-4">
               <Badge variant="brand" size="md" mono>
@@ -59,7 +59,7 @@ export function ProjectsPage() {
               </Badge>
               <h1
                 id="projects-hero-heading"
-                className="font-display text-(--text-display-xl) leading-[1.06] font-extrabold tracking-[-0.03em] text-ink-primary"
+                className="font-display text-display-xl leading-[1.06] font-extrabold tracking-[-0.03em] text-ink-primary"
               >
                 Projects<span className="text-brand-600">.</span>
               </h1>

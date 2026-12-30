@@ -28,7 +28,7 @@ export function ContactCtaSection() {
                 <span className="h-1.5 w-1.5 rounded-full bg-brand-500" aria-hidden="true" />
                 Get in Touch
               </span>
-              <h2 className="font-display text-(--text-display-lg) leading-[1.1] font-bold tracking-tight text-ink-inverse">
+              <h2 className="font-display text-display-lg leading-[1.1] font-bold tracking-tight text-ink-inverse">
                 Interested in collaborating or connecting?
               </h2>
               <p className="text-base leading-relaxed text-ink-inverse-muted sm:text-lg">

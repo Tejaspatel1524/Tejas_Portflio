@@ -86,7 +86,7 @@ export function ProjectCaseStudyCard({
         {/* Technical Details Column */}
         <div
           className={cn(
-            'flex flex-col gap-5 p-6 sm:p-8 lg:col-span-6',
+            'flex flex-col gap-5 p-5 sm:p-6 lg:col-span-6 lg:p-8',
             reversed && 'lg:order-1',
           )}
         >
@@ -131,7 +131,7 @@ export function ProjectCaseStudyCard({
             <div className="flex flex-wrap items-center justify-between gap-3">
               <Link
                 to={`/projects/${project.slug}`}
-                className={getButtonClasses('primary', 'sm')}
+                className={getButtonClasses('primary', 'sm', false, 'min-h-11 sm:min-h-9')}
               >
                 <span>View Case Study</span>
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
@@ -144,6 +144,7 @@ export function ProjectCaseStudyCard({
                   onClick={() => setExpanded((prev) => !prev)}
                   aria-expanded={expanded}
                   aria-controls={detailsId}
+                  className="min-h-11 sm:min-h-9"
                   rightIcon={
                     <ChevronDown
                       className={cn(

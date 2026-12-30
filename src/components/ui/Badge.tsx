@@ -8,6 +8,7 @@ export interface BadgeProps extends HTMLAttributes<HTMLSpanElement> {
   variant?: BadgeVariant
   size?: BadgeSize
   mono?: boolean
+  wrap?: boolean
   children: ReactNode
 }
 
@@ -27,6 +28,7 @@ export function Badge({
   variant = 'neutral',
   size = 'sm',
   mono = false,
+  wrap = false,
   className,
   children,
   ...props
@@ -34,7 +36,8 @@ export function Badge({
   return (
     <span
       className={cn(
-        'inline-flex items-center gap-1.5 rounded-(--radius-badge) font-medium whitespace-nowrap',
+        'inline-flex items-center gap-1.5 rounded-(--radius-badge) font-medium',
+        wrap ? 'max-w-full whitespace-normal break-words' : 'whitespace-nowrap',
         mono && 'font-mono tracking-tight',
         variantClasses[variant],
         sizeClasses[size],

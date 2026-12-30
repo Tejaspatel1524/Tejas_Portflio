@@ -48,7 +48,7 @@ export function AboutPage() {
 
               <h1
                 id="about-hero-heading"
-                className="font-display text-(--text-display-xl) leading-[1.06] font-extrabold tracking-[-0.03em] text-ink-primary"
+                className="font-display text-display-xl leading-[1.06] font-extrabold tracking-[-0.03em] text-ink-primary"
               >
                 {aboutContent.heading}
                 <span className="text-brand-600">.</span>
@@ -285,7 +285,7 @@ export function AboutPage() {
                 </span>
                 <h2
                   id="beyond-heading"
-                  className="font-display text-(--text-heading-md) leading-[1.2] font-bold tracking-tight text-ink-inverse"
+                  className="font-display text-heading-md leading-[1.2] font-bold tracking-tight text-ink-inverse"
                 >
                   {aboutContent.beyond.title}
                 </h2>

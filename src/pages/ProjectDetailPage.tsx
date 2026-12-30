@@ -45,7 +45,7 @@ export function ProjectDetailPage() {
           </Badge>
           <h1
             id="project-not-found-heading"
-            className="font-display text-(--text-display-lg) leading-[1.1] font-extrabold tracking-tight text-ink-primary"
+            className="font-display text-display-lg leading-[1.1] font-extrabold tracking-tight text-ink-primary"
           >
             We couldn&apos;t find that project<span className="text-brand-600">.</span>
           </h1>
@@ -122,7 +122,7 @@ export function ProjectDetailPage() {
 
               <h1
                 id="project-detail-heading"
-                className="font-display text-(--text-display-xl) leading-[1.05] font-extrabold tracking-[-0.03em] text-ink-primary"
+                className="font-display text-display-xl leading-[1.05] font-extrabold tracking-[-0.03em] break-words text-ink-primary"
               >
                 {project.title}
                 <span className="text-brand-600">.</span>
@@ -166,12 +166,12 @@ export function ProjectDetailPage() {
                     className="h-full w-full object-cover object-top"
                   />
                   {project.imageCaption && (
-                    <div className="pointer-events-none absolute right-5 bottom-5">
+                    <div className="pointer-events-none absolute right-3 bottom-3 sm:right-5 sm:bottom-5">
                       <Badge
                         variant="dark"
-                        size="md"
+                        size="sm"
                         mono
-                        className="border-brand-500/40 bg-surface-dark/90 text-brand-300 backdrop-blur-sm"
+                        className="border-brand-500/40 bg-surface-dark/90 text-brand-300 backdrop-blur-sm sm:px-3 sm:py-1 sm:text-sm"
                       >
                         {project.imageCaption}
                       </Badge>
@@ -180,7 +180,7 @@ export function ProjectDetailPage() {
                 </div>
 
                 {project.imageNote && (
-                  <div className="flex items-start gap-2.5 border-t border-border-dark bg-surface-dark-elevated px-6 py-3.5 text-sm text-ink-inverse-muted">
+                  <div className="flex items-start gap-2.5 border-t border-border-dark bg-surface-dark-elevated px-4 py-3 text-xs leading-relaxed text-ink-inverse-muted sm:px-6 sm:py-3.5 sm:text-sm">
                     <Info
                       className="mt-0.5 h-4 w-4 shrink-0 text-brand-400"
                       aria-hidden="true"
@@ -329,13 +329,13 @@ export function ProjectDetailPage() {
                     padding="lg"
                     className="flex h-full flex-col gap-3 border-border"
                   >
-                    <div className="flex items-start justify-between gap-3">
-                      <div className="flex items-center gap-2.5">
+                    <div className="flex flex-col items-start gap-2.5 sm:flex-row sm:items-start sm:justify-between sm:gap-3">
+                      <div className="flex min-w-0 items-start gap-2.5">
                         <Layers
-                          className="h-4 w-4 shrink-0 text-brand-700"
+                          className="mt-1 h-4 w-4 shrink-0 text-brand-700"
                           aria-hidden="true"
                         />
-                        <h3 className="font-display text-lg font-bold tracking-tight text-ink-primary">
+                        <h3 className="min-w-0 font-display text-lg font-bold tracking-tight break-words text-ink-primary">
                           {item.label}
                         </h3>
                       </div>
@@ -466,12 +466,12 @@ export function ProjectDetailPage() {
             {nextProject && (
               <Link
                 to={`/projects/${nextProject.slug}`}
-                className="group flex items-center justify-between gap-4 rounded-(--radius-card) border border-border bg-surface-subtle p-6 text-right transition-colors hover:border-brand-400 hover:bg-brand-50/40 md:justify-end"
+                className="group flex items-center justify-between gap-4 rounded-(--radius-card) border border-border bg-surface-subtle p-6 text-left transition-colors hover:border-brand-400 hover:bg-brand-50/40 md:justify-end md:text-right"
               >
-                <span className="font-mono text-xs font-semibold text-ink-subtle md:order-1">
+                <span className="order-2 font-mono text-xs font-semibold text-ink-subtle md:order-1">
                   {nextProject.index}
                 </span>
-                <div className="flex flex-col items-end gap-1 md:order-2">
+                <div className="order-1 flex flex-col items-start gap-1 md:order-2 md:items-end">
                   <span className="inline-flex items-center gap-1.5 font-mono text-xs text-ink-subtle uppercase tracking-[0.12em]">
                     Next Project
                     <ArrowRight className="h-3.5 w-3.5" aria-hidden="true" />

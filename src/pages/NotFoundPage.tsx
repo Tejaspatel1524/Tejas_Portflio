@@ -16,7 +16,7 @@ export function NotFoundPage() {
         <Badge variant="outline" size="md" mono>
           404
         </Badge>
-        <h1 className="font-display text-(--text-display-lg) leading-[1.1] font-extrabold tracking-tight text-ink-primary">
+        <h1 className="font-display text-display-lg leading-[1.1] font-extrabold tracking-tight text-ink-primary">
           Page not found<span className="text-brand-600">.</span>
         </h1>
         <p className="max-w-lg text-base leading-relaxed text-ink-muted">

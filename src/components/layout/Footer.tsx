@@ -8,7 +8,7 @@ const CURRENT_YEAR = new Date().getFullYear()
 export function Footer() {
   return (
     <footer className="border-t border-border bg-surface-subtle">
-      <Container className="flex flex-col gap-8 py-12 sm:py-14 md:flex-row md:items-center md:justify-between">
+      <Container className="flex flex-col gap-8 py-12 sm:py-14 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex flex-col gap-2">
           <Link
             to="/"
@@ -25,12 +25,12 @@ export function Footer() {
           <p className="text-sm text-ink-muted">{profile.headline}</p>
         </div>
 
-        <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <nav aria-label="Footer navigation" className="flex flex-wrap items-center gap-x-6 gap-y-1">
           {NAV_ITEMS.map((item) => (
             <Link
               key={item.path}
               to={item.path}
-              className="text-sm font-medium text-ink-secondary transition-colors duration-(--duration-fast) hover:text-brand-700"
+              className="inline-flex min-h-9 items-center py-1 text-sm font-medium text-ink-secondary transition-colors duration-(--duration-fast) hover:text-brand-700 lg:min-h-0"
             >
               {item.label}
             </Link>
